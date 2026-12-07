@@ -9,7 +9,7 @@ const PRICES = {
   droplets: {
     'ddbench-1c2g': { size: 's-1vcpu-2gb', hourly: 0.01786, monthly: 12 },
     'ddbench-2c4g': { size: 's-2vcpu-4gb', hourly: 0.03571, monthly: 24 },
-    'ddbench-2c4g-amd': { size: 's-2vcpu-4gb-amd', hourly: 0.04167, monthly: 28 },
+    'ddbench-2c4g-intel': { size: 's-2vcpu-4gb-intel', hourly: 0.04167, monthly: 28 },
     'ddbench-4c8g': { size: 's-4vcpu-8gb', hourly: 0.07143, monthly: 48 },
     'ddbench-fresh': { size: 's-2vcpu-4gb', hourly: 0.03571, monthly: 24 },
   },
