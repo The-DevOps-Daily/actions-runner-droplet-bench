@@ -1,0 +1,94 @@
+name: bench
+
+# Manual only: no push or pull_request trigger, so nothing a fork sends can start a job
+# on the self-hosted runners.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: ubuntu-latest, or the label of one droplet runner
+        type: choice
+        options: [hosted, ddbench-1c2g, ddbench-2c4g, ddbench-4c8g, ddbench-fresh]
+      mode:
+        description: cold (no caches) or warm (each platform's usual cache)
+        type: choice
+        options: [cold, warm]
+      tag:
+        description: free text, recorded in the run name
+        type: string
+        default: ''
+
+run-name: bench ${{ inputs.target }} ${{ inputs.mode }} ${{ inputs.tag }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ${{ inputs.target == 'hosted' && 'ubuntu-latest' || inputs.target }}
+    timeout-minutes: 30
+    steps:
+      # Self-hosted runners keep state between jobs. A cold run deletes it first;
+      # the analysis subtracts this step from the job time.
+      - name: reset caches (self-hosted cold only)
+        if: inputs.target != 'hosted' && inputs.mode == 'cold'
+        run: |
+          rm -rf ~/.npm "$RUNNER_TOOL_CACHE/node"
+          docker system prune -af --volumes > /dev/null
+          docker builder prune -af > /dev/null
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # Hosted runners start empty, so warm means restoring ~/.npm from the Actions cache.
+      # A self-hosted runner already has ~/.npm on its disk.
+      - name: restore npm cache (hosted warm only)
+        if: inputs.target == 'hosted' && inputs.mode == 'warm'
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+      # Every real commit changes the source, so the image build must not be a 100% cache hit.
+      - name: stamp source
+        run: echo "// build ${GITHUB_RUN_ID}" >> src/server.ts
+
+      - name: docker build (plain)
+        if: inputs.target != 'hosted' || inputs.mode == 'cold'
+        run: docker build -t bench:ci .
+
+      - name: set up buildx (hosted warm only)
+        if: inputs.target == 'hosted' && inputs.mode == 'warm'
+        uses: docker/setup-buildx-action@v4
+
+      - name: docker build (hosted warm, GitHub Actions cache)
+        if: inputs.target == 'hosted' && inputs.mode == 'warm'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: bench:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: smoke test the image
+        run: |
+          docker rm -f smoke 2>/dev/null || true
+          # Publish on loopback only: a plain -p 3000:3000 opens the port on every interface.
+          docker run -d --name smoke -p 127.0.0.1:3000:3000 bench:ci
+          ok=0
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/health; then ok=1; break; fi
+            sleep 1
+          done
+          docker rm -f smoke
+          [ "$ok" = 1 ]
