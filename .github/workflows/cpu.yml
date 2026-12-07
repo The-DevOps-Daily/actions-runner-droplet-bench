@@ -1,0 +1,11 @@
+name: cpu-check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/cpu-check.sh

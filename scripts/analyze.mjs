@@ -41,6 +41,7 @@ function stageOf(name) {
 const all = JSON.parse(readFileSync('results/runs.json', 'utf8'));
 const excluded = [];
 const rows = [];
+const burstJobs = [];
 for (const j of all) {
   const why =
     j.tag.startsWith('prime') ? 'cache priming run' :
@@ -48,6 +49,8 @@ for (const j of all) {
     j.run_attempt !== 1 ? 're-run attempt' :
     j.conclusion !== 'success' ? `conclusion ${j.conclusion}` : null;
   if (why) { excluded.push({ run_id: j.run_id, title: j.title, why }); continue; }
+  // Burst runs answer a different question (queueing); keep them out of the per-run medians.
+  if (j.tag.startsWith('burst')) { burstJobs.push(j); continue; }
   const stages = {};
   for (const s of j.steps) {
     if (s.conclusion === 'skipped') continue;
@@ -81,7 +84,11 @@ for (const [k, rs] of Object.entries(groups)) {
     queue_s: stats(rs.map((r) => r.queue_s)),
     stages_median_s: Object.fromEntries(stageNames.map((s) => [s, median(rs.map((r) => r.stages[s] ?? 0))])),
     ...(rs[0].target === 'hosted'
-      ? { billed_min: stats(rs.map((r) => r.billed_min)), cost_per_run: median(rs.map((r) => r.cost)) }
+      ? {
+          billed_min: stats(rs.map((r) => r.billed_min)),
+          // Mean, not median: a job near 60 s bills 1 or 2 minutes, and the bill is the sum.
+          cost_per_run: rs.reduce((a, r) => a + r.cost, 0) / rs.length,
+        }
       : { busy_cost_per_run: median(rs.map((r) => r.busy_cost)) }),
   };
 }
@@ -105,8 +112,11 @@ if (existsSync('results/lab/fresh.jsonl')) {
 }
 
 // Break-even: runs per month where paid hosted minutes cost as much as an always-on droplet.
-const hosted = summary['hosted warm'];
-const breakEven = {};
+// Compare against the cheaper hosted mode: a team would drop a cache that makes runs longer.
+const hostedModes = ['hosted cold', 'hosted warm'].filter((k) => summary[k]);
+const hostedKey = hostedModes.sort((a, b) => summary[a].cost_per_run - summary[b].cost_per_run)[0];
+const hosted = hostedKey ? summary[hostedKey] : null;
+const breakEven = { basis: hostedKey ?? null };
 if (hosted) {
   for (const [label, d] of Object.entries(PRICES.droplets)) {
     if (label === 'ddbench-fresh') continue;
@@ -137,7 +147,15 @@ for (const label of Object.keys(PRICES.droplets)) {
   if (gaps.length) jit[label] = stats(gaps);
 }
 
-const result = { prices: PRICES, summary, fresh, breakEven, jit, excluded, jobs: rows.length };
+// Bursts: N jobs dispatched together. Queue = job created to job started.
+const bursts = {};
+for (const j of burstJobs) {
+  const key = `${j.target} ${j.mode} ${j.tag.split('-').pop()}`;
+  (bursts[key] ??= []).push({ queue_s: t(j.job_started_at) - t(j.job_created_at), done_s: t(j.job_completed_at) - t(j.job_created_at), conclusion: j.conclusion });
+}
+for (const b of Object.values(bursts)) b.sort((x, y) => x.queue_s - y.queue_s);
+
+const result = { prices: PRICES, summary, fresh, breakEven, jit, bursts, excluded, jobs: rows.length };
 writeFileSync('results/summary.json', JSON.stringify(result, null, 2) + '\n');
 
 const f1 = (x) => (x == null ? '-' : Number(x).toFixed(1).replace(/\.0$/, ''));
@@ -145,18 +163,20 @@ let md = '| target | mode | n | job s (median, min-max) | queue s (median) | ins
 for (const [k, s] of Object.entries(summary).sort()) {
   const [target, mode] = k.split(' ');
   const st = s.stages_median_s;
-  const cost = s.cost_per_run != null ? `$${s.cost_per_run.toFixed(3)} (${s.billed_min.median} billed min)` : `$${s.busy_cost_per_run.toFixed(4)} busy time`;
+  const cost = s.cost_per_run != null ? `$${s.cost_per_run.toFixed(4)} mean (${s.billed_min.min}-${s.billed_min.max} billed min)` : `$${s.busy_cost_per_run.toFixed(4)} busy time`;
   md += `| ${target} | ${mode} | ${s.job_s.n} | ${f1(s.job_s.median)} (${f1(s.job_s.min)}-${f1(s.job_s.max)}) | ${f1(s.queue_s.median)} | ${f1(st.install)} | ${f1(st['lint+types'])} | ${f1(st.test)} | ${f1(st.image)} | ${cost} |\n`;
 }
 if (fresh.length) {
   md += '\n| fresh droplet run | create to active s | create to job start s | job s | droplet lifetime s | droplet cost |\n|---|---|---|---|---|---|\n';
   for (const f of fresh) md += `| ${f.tag} | ${f1(f.create_to_active_s)} | ${f1(f.create_to_job_start_s)} | ${f1(f.job_wall_s)} | ${f1(f.droplet_lifetime_s)} | $${f.droplet_cost.toFixed(4)} |\n`;
 }
-if (Object.keys(breakEven).length) {
+if (hosted) {
+  md += `\nBreak-even basis: ${breakEven.basis}, $${hosted.cost_per_run.toFixed(3)} per run\n`;
   md += '\n| droplet | $/month | break-even runs/month (no allowance) | (Free plan $12 included) | (Team $18 included) | capacity runs/month, warm, one at a time |\n|---|---|---|---|---|---|\n';
-  for (const [k, b] of Object.entries(breakEven)) md += `| ${k} | ${b.monthly} | ${b.runs_no_allowance} | ${b.runs_free_plan} | ${b.runs_team_plan} | ${b.capacity_runs_per_month ?? '-'} |\n`;
+  for (const [k, b] of Object.entries(breakEven)) if (k !== 'basis') md += `| ${k} | ${b.monthly} | ${b.runs_no_allowance} | ${b.runs_free_plan} | ${b.runs_team_plan} | ${b.capacity_runs_per_month ?? '-'} |\n`;
 }
 for (const [k, g] of Object.entries(jit)) md += `\nJIT turnaround ${k}: median ${f1(g.median)} s (${f1(g.min)}-${f1(g.max)}, n=${g.n})`;
+for (const [k, b] of Object.entries(bursts)) md += `\nBurst ${k}: queue s ${b.map((x) => f1(x.queue_s)).join(', ')}; last job done after ${f1(Math.max(...b.map((x) => x.done_s)))} s${b.some((x) => x.conclusion !== 'success') ? ' (has failures)' : ''}`;
 md += `\n\nExcluded: ${excluded.length} (${[...new Set(excluded.map((e) => e.why))].join(', ') || 'none'})\n`;
 writeFileSync('results/summary.md', md);
 console.log(md);
