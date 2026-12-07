@@ -309,7 +309,7 @@
       "create_to_job_start_s": 192.85800004005432,
       "job_wall_s": 96,
       "droplet_lifetime_s": 301.09800004959106,
-      "droplet_cost": 0.002986724883825249
+      "droplet_cost": 0.01
     },
     {
       "tag": "fresh2-1796662111",
@@ -319,7 +319,7 @@
       "create_to_job_start_s": 188.94600009918213,
       "job_wall_s": 98,
       "droplet_lifetime_s": 298.893000125885,
-      "droplet_cost": 0.0029648525095820424
+      "droplet_cost": 0.01
     },
     {
       "tag": "fresh3-1796662413",
@@ -329,7 +329,7 @@
       "create_to_job_start_s": 207.91899991035461,
       "job_wall_s": 95,
       "droplet_lifetime_s": 311.54299998283386,
-      "droplet_cost": 0.0030903334803852765
+      "droplet_cost": 0.01
     }
   ],
   "breakEven": {
@@ -339,28 +339,28 @@
       "runs_no_allowance": 2000,
       "runs_free_plan": 4000,
       "runs_team_plan": 5000,
-      "capacity_runs_per_month": 27000
+      "capacity_runs_per_month": 25041
     },
     "ddbench-2c4g": {
       "monthly": 24,
       "runs_no_allowance": 4000,
       "runs_free_plan": 6000,
       "runs_team_plan": 7000,
-      "capacity_runs_per_month": 35265
+      "capacity_runs_per_month": 31695
     },
     "ddbench-2c4g-intel": {
       "monthly": 28,
       "runs_no_allowance": 4667,
       "runs_free_plan": 6667,
       "runs_team_plan": 7667,
-      "capacity_runs_per_month": 25165
+      "capacity_runs_per_month": 23111
     },
     "ddbench-4c8g": {
       "monthly": 48,
       "runs_no_allowance": 8000,
       "runs_free_plan": 10000,
       "runs_team_plan": 11000,
-      "capacity_runs_per_month": 52363
+      "capacity_runs_per_month": 45167
     }
   },
   "jit": {
@@ -392,56 +392,86 @@
   "bursts": {
     "hosted cold 1796663459": [
       {
+        "created": 1796663469,
         "queue_s": 2,
-        "done_s": 48,
-        "conclusion": "success"
+        "completed": 1796663517,
+        "conclusion": "success",
+        "billed_min": 1,
+        "done_s": 54
       },
       {
+        "created": 1796663475,
         "queue_s": 2,
-        "done_s": 48,
-        "conclusion": "success"
+        "completed": 1796663523,
+        "conclusion": "success",
+        "billed_min": 1,
+        "done_s": 60
       },
       {
+        "created": 1796663463,
         "queue_s": 3,
-        "done_s": 45,
-        "conclusion": "success"
+        "completed": 1796663508,
+        "conclusion": "success",
+        "billed_min": 1,
+        "done_s": 45
       },
       {
+        "created": 1796663466,
         "queue_s": 3,
-        "done_s": 76,
-        "conclusion": "success"
+        "completed": 1796663542,
+        "conclusion": "success",
+        "billed_min": 2,
+        "done_s": 79
       },
       {
+        "created": 1796663471,
         "queue_s": 3,
-        "done_s": 58,
-        "conclusion": "success"
+        "completed": 1796663529,
+        "conclusion": "success",
+        "billed_min": 1,
+        "done_s": 66
       }
     ],
     "ddbench-2c4g warm 1796664023": [
       {
+        "created": 1796664028,
         "queue_s": 1,
-        "done_s": 73,
-        "conclusion": "success"
+        "completed": 1796664101,
+        "conclusion": "success",
+        "billed_min": 2,
+        "done_s": 73
       },
       {
+        "created": 1796664033,
         "queue_s": 79,
-        "done_s": 151,
-        "conclusion": "success"
+        "completed": 1796664184,
+        "conclusion": "success",
+        "billed_min": 2,
+        "done_s": 156
       },
       {
+        "created": 1796664034,
         "queue_s": 160,
-        "done_s": 232,
-        "conclusion": "success"
+        "completed": 1796664266,
+        "conclusion": "success",
+        "billed_min": 2,
+        "done_s": 238
       },
       {
+        "created": 1796664038,
         "queue_s": 239,
-        "done_s": 312,
-        "conclusion": "success"
+        "completed": 1796664350,
+        "conclusion": "success",
+        "billed_min": 2,
+        "done_s": 322
       },
       {
+        "created": 1796664040,
         "queue_s": 323,
-        "done_s": 394,
-        "conclusion": "success"
+        "completed": 1796664434,
+        "conclusion": "success",
+        "billed_min": 2,
+        "done_s": 406
       }
     ]
   },

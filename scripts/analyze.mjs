@@ -93,7 +93,7 @@ for (const [k, rs] of Object.entries(groups)) {
   };
 }
 
-// Fresh droplet per job: lifetime from the create call to the delete call, billed per second (60 s minimum).
+// Fresh droplet per job: lifetime from the create call to the delete call.
 let fresh = [];
 if (existsSync('results/lab/fresh.jsonl')) {
   const byRun = Object.fromEntries(all.map((j) => [j.run_id, j]));
@@ -106,31 +106,13 @@ if (existsSync('results/lab/fresh.jsonl')) {
       create_to_job_start_s: j ? t(j.job_started_at) - t(f.t_create) : null,
       job_wall_s: j ? t(j.job_completed_at) - t(j.job_started_at) : null,
       droplet_lifetime_s: life,
-      droplet_cost: (Math.max(60, life) * PRICES.droplets['ddbench-fresh'].hourly) / 3600,
+      // DigitalOcean: per-second billing with a minimum of 60 seconds or $0.01, whichever is higher.
+      droplet_cost: Math.max(0.01, (Math.max(60, life) * PRICES.droplets['ddbench-fresh'].hourly) / 3600),
     };
   });
 }
 
 // Break-even: runs per month where paid hosted minutes cost as much as an always-on droplet.
-// Compare against the cheaper hosted mode: a team would drop a cache that makes runs longer.
-const hostedModes = ['hosted cold', 'hosted warm'].filter((k) => summary[k]);
-const hostedKey = hostedModes.sort((a, b) => summary[a].cost_per_run - summary[b].cost_per_run)[0];
-const hosted = hostedKey ? summary[hostedKey] : null;
-const breakEven = { basis: hostedKey ?? null };
-if (hosted) {
-  for (const [label, d] of Object.entries(PRICES.droplets)) {
-    if (label === 'ddbench-fresh') continue;
-    const warm = summary[`${label} warm`];
-    breakEven[label] = {
-      monthly: d.monthly,
-      runs_no_allowance: Math.ceil(d.monthly / hosted.cost_per_run - 1e-9),
-      runs_free_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.free) / hosted.cost_per_run - 1e-9),
-      runs_team_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.team) / hosted.cost_per_run - 1e-9),
-      capacity_runs_per_month: warm ? Math.floor(MONTH_S / warm.job_s.median) : null,
-    };
-  }
-}
-
 // JIT controller turnaround: from one ephemeral runner exiting to the next one listening.
 const jit = {};
 for (const label of Object.keys(PRICES.droplets)) {
@@ -147,13 +129,38 @@ for (const label of Object.keys(PRICES.droplets)) {
   if (gaps.length) jit[label] = stats(gaps);
 }
 
+// Compare against the cheaper hosted mode: a team would drop a cache that makes runs longer.
+const hostedModes = ['hosted cold', 'hosted warm'].filter((k) => summary[k]);
+const hostedKey = hostedModes.sort((a, b) => summary[a].cost_per_run - summary[b].cost_per_run)[0];
+const hosted = hostedKey ? summary[hostedKey] : null;
+const breakEven = { basis: hostedKey ?? null };
+if (hosted) {
+  for (const [label, d] of Object.entries(PRICES.droplets)) {
+    if (label === 'ddbench-fresh') continue;
+    const warm = summary[`${label} warm`];
+    breakEven[label] = {
+      monthly: d.monthly,
+      runs_no_allowance: Math.ceil(d.monthly / hosted.cost_per_run - 1e-9),
+      runs_free_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.free) / hosted.cost_per_run - 1e-9),
+      runs_team_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.team) / hosted.cost_per_run - 1e-9),
+      // Job time plus the measured JIT turnaround between jobs; no failures, patching or idle gaps.
+      capacity_runs_per_month: warm && jit[label] ? Math.floor(MONTH_S / (warm.job_s.median + jit[label].median)) : null,
+    };
+  }
+}
+
 // Bursts: N jobs dispatched together. Queue = job created to job started.
 const bursts = {};
 for (const j of burstJobs) {
   const key = `${j.target} ${j.mode} ${j.tag.split('-').pop()}`;
-  (bursts[key] ??= []).push({ queue_s: t(j.job_started_at) - t(j.job_created_at), done_s: t(j.job_completed_at) - t(j.job_created_at), conclusion: j.conclusion });
+  (bursts[key] ??= []).push({ created: t(j.job_created_at), queue_s: t(j.job_started_at) - t(j.job_created_at), completed: t(j.job_completed_at), conclusion: j.conclusion, billed_min: Math.ceil((t(j.job_completed_at) - t(j.job_started_at)) / 60) });
 }
-for (const b of Object.values(bursts)) b.sort((x, y) => x.queue_s - y.queue_s);
+for (const b of Object.values(bursts)) {
+  b.sort((x, y) => x.queue_s - y.queue_s);
+  // One clock for the whole burst: first job created to last job completed.
+  const first = Math.min(...b.map((x) => x.created));
+  for (const x of b) x.done_s = x.completed - first;
+}
 
 const result = { prices: PRICES, summary, fresh, breakEven, jit, bursts, excluded, jobs: rows.length };
 writeFileSync('results/summary.json', JSON.stringify(result, null, 2) + '\n');
@@ -172,11 +179,11 @@ if (fresh.length) {
 }
 if (hosted) {
   md += `\nBreak-even basis: ${breakEven.basis}, $${hosted.cost_per_run.toFixed(3)} per run\n`;
-  md += '\n| droplet | $/month | break-even runs/month (no allowance) | (Free plan $12 included) | (Team $18 included) | capacity runs/month, warm, one at a time |\n|---|---|---|---|---|---|\n';
+  md += '\n| droplet | $/month | break-even runs/month (no allowance) | (Free plan $12 included) | (Team $18 included) | capacity runs/month, warm job + JIT turnaround, one at a time |\n|---|---|---|---|---|---|\n';
   for (const [k, b] of Object.entries(breakEven)) if (k !== 'basis') md += `| ${k} | ${b.monthly} | ${b.runs_no_allowance} | ${b.runs_free_plan} | ${b.runs_team_plan} | ${b.capacity_runs_per_month ?? '-'} |\n`;
 }
 for (const [k, g] of Object.entries(jit)) md += `\nJIT turnaround ${k}: median ${f1(g.median)} s (${f1(g.min)}-${f1(g.max)}, n=${g.n})`;
-for (const [k, b] of Object.entries(bursts)) md += `\nBurst ${k}: queue s ${b.map((x) => f1(x.queue_s)).join(', ')}; last job done after ${f1(Math.max(...b.map((x) => x.done_s)))} s${b.some((x) => x.conclusion !== 'success') ? ' (has failures)' : ''}`;
+for (const [k, b] of Object.entries(bursts)) md += `\nBurst ${k}: queue s ${b.map((x) => f1(x.queue_s)).join(', ')}; first created to last done ${f1(Math.max(...b.map((x) => x.done_s)))} s${b.some((x) => x.conclusion !== 'success') ? ' (has failures)' : ''}`;
 md += `\n\nExcluded: ${excluded.length} (${[...new Set(excluded.map((e) => e.why))].join(', ') || 'none'})\n`;
 writeFileSync('results/summary.md', md);
 console.log(md);

@@ -44,7 +44,7 @@ scripts/lab-down.sh
 | `scripts/prove-closed.sh` | Probes the droplet from the admin address and from another droplet. |
 | `scripts/docker-bypasses-ufw.sh` | Shows that a `docker run -p` port is not blocked by ufw, and that the cloud firewall still blocks it. |
 | `scripts/jit-loop.sh` | Controller loop. Mints a just-in-time runner config per job with the GitHub API and starts the runner over SSH. The GitHub token stays on the controller. |
-| `scripts/fresh-vm.sh` | One new droplet per job: create, run one job, destroy. |
+| `scripts/fresh-vm.sh` | One new droplet per job: create, run one job, destroy. A trap deletes the droplet on any exit. |
 | `scripts/burst.sh` | Dispatches N jobs at once to one target, to see queueing on a single runner. |
 | `scripts/cpu-check.sh`, `.github/workflows/cpu.yml` | A fixed pure-Python loop, best of 3, on a droplet or on `ubuntu-latest`. |
 | `scripts/collect.mjs`, `scripts/analyze.mjs` | Pull job and step timings from the API, then summarise. |
@@ -52,7 +52,7 @@ scripts/lab-down.sh
 
 ## Results (7 December 2026, droplets in nyc3)
 
-Seconds, medians of 10 runs (9 for Premium Intel warm, where one build failed with a BuildKit snapshot error). Droplet cold runs exclude the step that deletes the caches. "busy time" is the job's seconds at the droplet's hourly rate, not what you pay for an always-on droplet.
+Seconds, medians of 10 runs (9 for Premium Intel warm, where one build failed; see `results/lab/buildkit-failure.txt`). Droplet cold runs exclude the step that deletes the caches. "busy time" is the job's seconds at the droplet's hourly rate, not what you pay for an always-on droplet. Fresh droplets are priced with DigitalOcean's minimum charge of 60 seconds or $0.01, whichever is higher.
 
 | target | mode | n | job s (median, min-max) | queue s (median) | install | lint+types | test | image | cost per run |
 |---|---|---|---|---|---|---|---|---|---|
@@ -70,29 +70,33 @@ Seconds, medians of 10 runs (9 for Premium Intel warm, where one build failed wi
 
 | fresh droplet run | create to active s | create to job start s | job s | droplet lifetime s | droplet cost |
 |---|---|---|---|---|---|
-| fresh1-1796661806 | 26.7 | 192.9 | 96 | 301.1 | $0.0030 |
-| fresh2-1796662111 | 25.2 | 188.9 | 98 | 298.9 | $0.0030 |
-| fresh3-1796662413 | 25.7 | 207.9 | 95 | 311.5 | $0.0031 |
+| fresh1-1796661806 | 26.7 | 192.9 | 96 | 301.1 | $0.0100 |
+| fresh2-1796662111 | 25.2 | 188.9 | 98 | 298.9 | $0.0100 |
+| fresh3-1796662413 | 25.7 | 207.9 | 95 | 311.5 | $0.0100 |
 
 Break-even basis: hosted cold, $0.006 per run
 
-| droplet | $/month | break-even runs/month (no allowance) | (Free plan $12 included) | (Team $18 included) | capacity runs/month, warm, one at a time |
+| droplet | $/month | break-even runs/month (no allowance) | (Free plan $12 included) | (Team $18 included) | capacity runs/month, warm job + JIT turnaround, one at a time |
 |---|---|---|---|---|---|
-| ddbench-1c2g | 12 | 2000 | 4000 | 5000 | 27000 |
-| ddbench-2c4g | 24 | 4000 | 6000 | 7000 | 35265 |
-| ddbench-2c4g-intel | 28 | 4667 | 6667 | 7667 | 25165 |
-| ddbench-4c8g | 48 | 8000 | 10000 | 11000 | 52363 |
+| ddbench-1c2g | 12 | 2000 | 4000 | 5000 | 25041 |
+| ddbench-2c4g | 24 | 4000 | 6000 | 7000 | 31695 |
+| ddbench-2c4g-intel | 28 | 4667 | 6667 | 7667 | 23111 |
+| ddbench-4c8g | 48 | 8000 | 10000 | 11000 | 45167 |
 
 JIT turnaround ddbench-1c2g: median 7.5 s (6.9-10.6, n=21)
 JIT turnaround ddbench-2c4g: median 8.3 s (7.4-10.7, n=27)
 JIT turnaround ddbench-2c4g-intel: median 9.2 s (8.2-10.9, n=20)
 JIT turnaround ddbench-4c8g: median 7.9 s (7.2-8.9, n=21)
-Burst hosted cold 1796663459: queue s 2, 2, 3, 3, 3; last job done after 76 s
-Burst ddbench-2c4g warm 1796664023: queue s 1, 79, 160, 239, 323; last job done after 394 s
+Burst hosted cold 1796663459: queue s 2, 2, 3, 3, 3; first created to last done 79 s
+Burst ddbench-2c4g warm 1796664023: queue s 1, 79, 160, 239, 323; first created to last done 406 s
 
 Excluded: 9 (workflow test run, cache priming run, conclusion failure)
 
-Raw data: `results/runs.json` (every job and step from the API), `results/lab/` (controller logs, firewall probes, CPU checks, droplet lifetimes; IP addresses replaced with droplet names). The counted runs come from five commits that differ only in the list of `target` options in `bench.yml`; the job steps and the workload are the same in all of them.
+Counted: 99 successful runs of the main protocol (10 cold/warm pairs per target, one Premium Intel failure left out) and 3 fresh-droplet runs. Not counted in the medians: 10 burst jobs, 7 workflow test runs and 1 cache-priming run, all in `results/runs.json`.
+
+Raw data: `results/runs.json` (every job and step from the API), `results/lab/` (controller logs, firewall probes, CPU checks, the CPU model of every hosted job, repository settings, droplet lifetimes; IP addresses replaced with droplet names). The counted runs come from five commits that differ only in the list of `target` options in `bench.yml`; the job steps and the workload are the same in all of them.
+
+Lab cost: 4.7 droplet-hours, $0.21 at list prices including the per-droplet minimum. GitHub-hosted: 48 billed minutes (42 bench, burst, test and priming jobs, 6 CPU checks), inside the free organization's included compute.
 
 ## Prices used
 

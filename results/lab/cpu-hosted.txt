@@ -1,3 +1,7 @@
-cpu="AMD EPYC 7763 64-Core Processor" nproc=2 python_loop_best_of_3_s=1.40 sha_ni=yes
-cpu="AMD EPYC 9V74 80-Core Processor" nproc=2 python_loop_best_of_3_s=0.94 sha_ni=yes
-cpu="AMD EPYC 7763 64-Core Processor" nproc=2 python_loop_best_of_3_s=1.22 sha_ni=yes
+# cpu.yml runs on ubuntu-latest, 2026-12-07: run id, job seconds, billed minutes, printed line. The first three ran an earlier SHA-256 version of cpu-check.sh (replaced: SHA extensions skew it).
+47875973007 16s 1min cpu="AMD EPYC 9V45 96-Core Processor" nproc=2 sha256_16k_one=2051132.33k sha256_16k_all=3110574.49k
+47875982849 14s 1min cpu="Intel(R) Xeon(R) 6973P-C" nproc=2 sha256_16k_one=1888339.73k sha256_16k_all=2500352.41k
+47875991095 16s 1min cpu="AMD EPYC 7763 64-Core Processor" nproc=2 sha256_16k_one=1560880.93k sha256_16k_all=2931313.87k
+47876190502 10s 1min cpu="AMD EPYC 7763 64-Core Processor" nproc=2 python_loop_best_of_3_s=1.22 sha_ni=yes
+47876199374 8s 1min cpu="AMD EPYC 9V74 80-Core Processor" nproc=2 python_loop_best_of_3_s=0.94 sha_ni=yes
+47876209038 11s 1min cpu="AMD EPYC 7763 64-Core Processor" nproc=2 python_loop_best_of_3_s=1.40 sha_ni=yes

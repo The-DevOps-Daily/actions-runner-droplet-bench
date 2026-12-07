@@ -1,0 +1,6 @@
+# repository Actions settings while private, 2026-12-07
+$ gh api repos/The-DevOps-Daily/actions-runner-droplet-bench/actions/permissions/fork-pr-workflows-private-repos
+{"run_workflows_from_fork_pull_requests":false,"send_write_tokens_to_workflows":false,"send_secrets_and_variables":false,"require_approval_for_fork_pr_workflows":false}
+$ gh api -X PUT repos/The-DevOps-Daily/actions-runner-droplet-bench/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors
+{"message":"Validation Failed","errors":"Fork PR approval is not allowed for private repositories.","documentation_url":"https://docs.github.com/rest/actions/permissions#set-fork-pr-contributor-approval-permissions-for-a-repository","status":"422"}gh: Fork PR approval is not allowed for private repositories. (Validation Failed)
+

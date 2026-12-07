@@ -1,0 +1,27 @@
+# machine info line of every hosted bench and burst job (from the run logs), 2026-12-07
+47869930458 bench hosted warm prime-1796661797 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47870219378 bench hosted cold r1-1796661884 nproc=2 mem=7931MiB cpu=AMD EPYC 9V45 96-Core Processor
+47870409526 bench hosted warm r1-1796661938 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47870730779 bench hosted cold r2-1796662030 nproc=2 mem=7930MiB cpu=Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+47870989429 bench hosted warm r2-1796662106 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47871299058 bench hosted cold r3-1796662199 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47871560253 bench hosted warm r3-1796662276 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47871818205 bench hosted cold r4-1796662353 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47872052138 bench hosted warm r4-1796662423 nproc=2 mem=7775MiB cpu=Intel(R) Xeon(R) 6975P-C
+47872345521 bench hosted cold r5-1796662509 nproc=2 mem=7931MiB cpu=AMD EPYC 9V45 96-Core Processor
+47872554218 bench hosted warm r5-1796662570 nproc=2 mem=7930MiB cpu=Intel(R) Xeon(R) 6973P-C
+47872866552 bench hosted cold r6-1796662663 nproc=2 mem=7930MiB cpu=INTEL(R) XEON(R) PLATINUM 8573C
+47873119410 bench hosted warm r6-1796662741 nproc=2 mem=7930MiB cpu=INTEL(R) XEON(R) PLATINUM 8573C
+47873437199 bench hosted cold r7-1796662834 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47873663912 bench hosted warm r7-1796662895 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47873982188 bench hosted cold r8-1796662989 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47874192992 bench hosted warm r8-1796663050 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47874506362 bench hosted cold r9-1796663136 nproc=2 mem=7775MiB cpu=Intel(R) Xeon(R) 6975P-C
+47874716111 bench hosted warm r9-1796663198 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47875029930 bench hosted cold r10-1796663291 nproc=2 mem=7931MiB cpu=AMD EPYC 7763 64-Core Processor
+47875282372 bench hosted warm r10-1796663362 nproc=2 mem=7931MiB cpu=AMD EPYC 9V45 96-Core Processor
+47875624876 bench hosted cold burst1-1796663459 nproc=2 mem=7931MiB cpu=AMD EPYC 9V45 96-Core Processor
+47875633024 bench hosted cold burst2-1796663459 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47875642669 bench hosted cold burst3-1796663459 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47875651644 bench hosted cold burst4-1796663459 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor
+47875662919 bench hosted cold burst5-1796663459 nproc=2 mem=7931MiB cpu=AMD EPYC 9V74 80-Core Processor

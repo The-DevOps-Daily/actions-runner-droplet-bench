@@ -1,0 +1,4 @@
+# failed log lines of run 47877094061 (ddbench-2c4g-intel warm r5), 2026-12-07
+2026-12-07T17:20:17.0356330Z #14 ERROR: failed to prepare extraction snapshot "extract-866913060-mDr4 sha256:c4b6f92cae7d628d4b649bc29ad2ad3fdd6d6bae3d91a87ec377c34e13fd10a2": parent snapshot sha256:1f81d0e4af7d86127a927d21f5edff97faca8b107961f118dbe589a860430c38 does not exist: not found
+2026-12-07T17:20:17.3516549Z ERROR: failed to build: failed to solve: failed to prepare extraction snapshot "extract-866913060-mDr4 sha256:c4b6f92cae7d628d4b649bc29ad2ad3fdd6d6bae3d91a87ec377c34e13fd10a2": parent snapshot sha256:1f81d0e4af7d86127a927d21f5edff97faca8b107961f118dbe589a860430c38 does not exist: not found
+2026-12-07T17:20:17.3982666Z ##[error]Process completed with exit code 1.
