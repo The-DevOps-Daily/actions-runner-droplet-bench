@@ -2,7 +2,10 @@
 
 The same CI job (npm ci, ESLint, `tsc`, a Vitest suite, a Docker image build and a smoke test of the image) run on GitHub-hosted `ubuntu-latest` and on self-hosted runners on four DigitalOcean droplet plans, cold and warm, with the cost of each. The write-up is on DevOps Daily: [Self-hosted GitHub Actions runners on a droplet: when they beat paid minutes, measured](https://devops-daily.com/posts/self-hosted-github-actions-runner-droplet-vs-paid-minutes).
 
+Run it in your own private repository (in a public one, hosted runners have 4 vCPUs and are free), and start with an empty `results/` directory so the analysis only sees your runs:
+
 ```bash
+rm -rf results && mkdir -p results/lab
 # 1. droplets + cloud firewall attached by droplet ID (needs doctl and gh, logged in)
 ADMIN_CIDR=203.0.113.7/32 SSH_KEY_ID=<id> scripts/lab-up.sh \
   ddbench-1c2g:s-1vcpu-2gb ddbench-2c4g:s-2vcpu-4gb ddbench-2c4g-intel:s-2vcpu-4gb-intel ddbench-4c8g:s-4vcpu-8gb
@@ -11,7 +14,7 @@ ADMIN_CIDR=203.0.113.7/32 SSH_KEY_ID=<id> scripts/lab-up.sh \
 scripts/prove-closed.sh <droplet-ip> <other-droplet-ip>
 
 # 3. one controller loop per droplet: a single-use JIT runner per job
-scripts/jit-loop.sh <owner/repo> <droplet-ip> ddbench-2c4g &
+scripts/jit-loop.sh <owner/repo> <droplet-ip> ddbench-2c4g & LOOP=$!
 
 # 4. 10 cold/warm pairs per target, one run at a time
 scripts/bench.sh <owner/repo> hosted 10 prime
@@ -28,7 +31,8 @@ ssh root@<droplet-ip> 'bash -s' < scripts/cpu-check.sh
 node scripts/collect.mjs <owner/repo>   # -> results/runs.json
 node scripts/analyze.mjs                # -> results/summary.json, results/summary.md
 
-# 8. tear down
+# 8. stop the controller loops, then tear down
+kill $LOOP
 scripts/lab-down.sh
 ```
 
@@ -38,13 +42,13 @@ scripts/lab-down.sh
 | --- | --- |
 | `src/`, `test/` | The workload: a small Fastify orders API with Zod validation and a Vitest suite. The property tests run a fixed 120,000 cases each, so every run does the same CPU work. |
 | `Dockerfile` | Three-stage image build on `node:24-slim`. |
-| `.github/workflows/bench.yml` | The job. `workflow_dispatch` only, so a fork cannot start it. `cold` deletes every cache first; `warm` uses each platform's usual cache (Actions cache on hosted, the runner's own disk on a droplet). |
+| `.github/workflows/bench.yml` | The job. `workflow_dispatch` only, so a fork cannot start it. A self-hosted `cold` run deletes `~/.npm`, the Node.js tool cache and all Docker state first; a hosted `cold` run uses no cache steps. `warm` uses each platform's usual cache (Actions cache and Buildx on hosted, the runner's own disk on a droplet). |
 | `scripts/cloud-init.sh` | Droplet bootstrap: ufw, Docker, a `runner` user, the runner tarball checked against its SHA-256. No secrets. |
 | `scripts/lab-up.sh` | Creates the droplets and attaches the cloud firewall by droplet ID. |
 | `scripts/prove-closed.sh` | Probes the droplet from the admin address and from another droplet. |
 | `scripts/docker-bypasses-ufw.sh` | Shows that a `docker run -p` port is not blocked by ufw, and that the cloud firewall still blocks it. |
 | `scripts/jit-loop.sh` | Controller loop. Mints a just-in-time runner config per job with the GitHub API and starts the runner over SSH. The GitHub token stays on the controller. |
-| `scripts/fresh-vm.sh` | One new droplet per job: create, run one job, destroy. A trap deletes the droplet on any exit. |
+| `scripts/fresh-vm.sh` | One new droplet per job: create, run one job, destroy. On any exit it deletes the droplet and checks that it is gone; it fails loudly on timeouts. |
 | `scripts/burst.sh` | Dispatches N jobs at once to one target, to see queueing on a single runner. |
 | `scripts/cpu-check.sh`, `.github/workflows/cpu.yml` | A fixed pure-Python loop, best of 3, on a droplet or on `ubuntu-latest`. |
 | `scripts/collect.mjs`, `scripts/analyze.mjs` | Pull job and step timings from the API, then summarise. |
@@ -96,18 +100,18 @@ Counted: 99 successful runs of the main protocol (10 cold/warm pairs per target,
 
 Raw data: `results/runs.json` (every job and step from the API), `results/lab/` (controller logs, firewall probes, CPU checks, the CPU model of every hosted job, repository settings, droplet lifetimes; IP addresses replaced with droplet names). The counted runs come from five commits that differ only in the list of `target` options in `bench.yml`; the job steps and the workload are the same in all of them.
 
-Lab cost: 4.7 droplet-hours, $0.21 at list prices including the per-droplet minimum. GitHub-hosted: 48 billed minutes (42 bench, burst, test and priming jobs, 6 CPU checks), inside the free organization's included compute.
+Lab cost: 4.7 droplet-hours, $0.21 at list prices including the per-droplet minimum. GitHub-hosted: 48 billed minutes (42 from the 29 hosted bench, burst, test and priming jobs, 6 from CPU checks), inside the free organization's included compute.
 
 ## Prices used
 
 Checked on 2026-12-07:
 
 - GitHub-hosted Linux 2-core x64 (`ubuntu-latest` in a private repository): $0.006 a minute, each job rounded up to a whole minute ([docs](https://docs.github.com/en/billing/reference/actions-runner-pricing)). Self-hosted runners are free and do not use the included compute ([docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
-- DigitalOcean Basic droplets: s-1vcpu-2gb $12/month, s-2vcpu-4gb $24/month, s-4vcpu-8gb $48/month (regular CPU), s-2vcpu-4gb-intel $28/month (Premium Intel), billed per second since 1 January 2026 with a 60-second minimum ([pricing](https://www.digitalocean.com/pricing/droplets)).
+- DigitalOcean Basic droplets: s-1vcpu-2gb $12/month, s-2vcpu-4gb $24/month, s-4vcpu-8gb $48/month (regular CPU), s-2vcpu-4gb-intel $28/month (Premium Intel), billed per second since 1 January 2026 with a minimum of 60 seconds or $0.01 per droplet, whichever is higher ([pricing](https://www.digitalocean.com/pricing/droplets)).
 
 ## Security
 
-Do not point a public repository at these runners. Any pull request from a fork could run code on the droplet, with Docker access, which is root on that host. This repository's workflow only runs on `workflow_dispatch`, and its runners were deleted after the measurements. See the post for the setup we used and what it does not protect against.
+Do not point a public repository at these runners. Any workflow that runs a fork's pull request code would run it on the droplet, with Docker access, which is root on that host. Both workflows in this repository run only on `workflow_dispatch`, and its runners and droplets were deleted after the measurements (`results/lab/teardown.txt`). See the post for the setup we used and what it does not protect against.
 
 ## License
 

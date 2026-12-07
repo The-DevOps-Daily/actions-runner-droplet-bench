@@ -1,0 +1,9 @@
+# state after teardown, 2026-12-07T18:14:41Z, repository still private
+$ doctl compute droplet list --tag-name ddbench
+(none)
+$ doctl compute firewall list | grep ddbench
+(none)
+$ gh api repos/The-DevOps-Daily/actions-runner-droplet-bench/actions/runners --jq .total_count
+0
+$ gh repo view The-DevOps-Daily/actions-runner-droplet-bench --json visibility
+PRIVATE

@@ -20,5 +20,5 @@ while true; do
   echo "$(date -u +%FT%T.%3NZ) exit $name rc=$?" >> "$LOG"
   # Ephemeral runner, persistent disk: the workspace goes, the caches (~/.npm, Docker layers,
   # the Node tool cache) stay. That is what makes "warm" fast, and what a malicious job could poison.
-  ssh "runner@$HOST" 'rm -rf ~/actions-runner/_work/actions-runner-droplet-bench ~/actions-runner/_work/_temp' >> "$LOG" 2>&1
+  ssh "runner@$HOST" "rm -rf ~/actions-runner/_work/${REPO#*/} ~/actions-runner/_work/_temp" >> "$LOG" 2>&1
 done
