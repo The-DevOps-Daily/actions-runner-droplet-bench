@@ -1,0 +1,54 @@
+=== target 45.55.51.174
+LISTEN 0      4096            [::]:22            [::]:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      5            0.0.0.0:9999       0.0.0.0:*          
+--- from the admin address
+45.55.51.174:22 OPEN
+45.55.51.174:9999 closed (no connection in 5 s)
+--- from another droplet (not in the allow list)
+45.55.51.174:22 closed (no connection in 5 s)
+45.55.51.174:9999 closed (no connection in 5 s)
+=== target 167.99.59.248
+LISTEN 0      4096            [::]:22            [::]:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      5            0.0.0.0:9999       0.0.0.0:*          
+--- from the admin address
+167.99.59.248:22 OPEN
+167.99.59.248:9999 closed (no connection in 5 s)
+--- from another droplet (not in the allow list)
+167.99.59.248:22 closed (no connection in 5 s)
+167.99.59.248:9999 closed (no connection in 5 s)
+=== target 157.245.6.107
+LISTEN 0      4096            [::]:22            [::]:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      5            0.0.0.0:9999       0.0.0.0:*          
+--- from the admin address
+157.245.6.107:22 OPEN
+157.245.6.107:9999 closed (no connection in 5 s)
+--- from another droplet (not in the allow list)
+157.245.6.107:22 closed (no connection in 5 s)
+157.245.6.107:9999 closed (no connection in 5 s)
+=== docker -p vs ufw vs cloud firewall on 167.99.59.248
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere                  
+22/tcp (v6)                ALLOW       Anywhere (v6)             
+Unable to find image 'busybox:latest' locally
+latest: Pulling from library/busybox
+37bb94b0940b: Pulling fs layer
+37bb94b0940b: Download complete
+46500c34ad0c: Download complete
+37bb94b0940b: Pull complete
+Digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+Status: Downloaded newer image for busybox:latest
+LISTEN 0      4096         0.0.0.0:9998       0.0.0.0:*          
+LISTEN 0      4096            [::]:9998          [::]:*          
+--- 1. cloud firewall allows only SSH: published port 9998
+167.99.59.248:9998 closed (no connection in 5 s)
+--- 2. cloud firewall opened for 9998 from the admin address only; ufw on the host still denies 9998
+167.99.59.248:9998 OPEN
+--- 3. rule removed again
+167.99.59.248:9998 closed (no connection in 5 s)
+container gone

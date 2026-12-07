@@ -1,0 +1,19 @@
+2026-12-07T16:34:40.987Z start ddbench-2c4g-1796661279
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:34:45Z: Listening for Jobs
+2026-12-07 16:35:18Z: Running job: ci
+2026-12-07 16:35:58Z: Job ci completed with result: Failed
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:35:59.158Z exit ddbench-2c4g-1796661279 rc=0
+2026-12-07T16:36:03.851Z start ddbench-2c4g-1796661362
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:36:08Z: Listening for Jobs

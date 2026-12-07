@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 
 // Property tests run this many cases each. Fixed so every CI run does the same work.
-export const RUNS = 4000;
+export const RUNS = 120_000;
 export const SEED = 20261210;
 
 export const params = { numRuns: RUNS, seed: SEED };
