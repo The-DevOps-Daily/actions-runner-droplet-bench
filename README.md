@@ -20,7 +20,7 @@ scripts/jit-loop.sh <owner/repo> <droplet-ip> ddbench-2c4g & LOOP=$!
 scripts/bench.sh <owner/repo> hosted 10 prime
 scripts/bench.sh <owner/repo> ddbench-2c4g 10
 
-# 5. a brand-new droplet per job (full isolation), 3 runs
+# 5. a brand-new droplet per job (no reused VM state), 3 runs
 ADMIN_CIDR=... SSH_KEY_ID=... scripts/fresh-vm.sh <owner/repo> 3
 
 # 6. extras: 5 jobs at once, and a plain CPU check on an idle host
