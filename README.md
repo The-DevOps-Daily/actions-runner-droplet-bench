@@ -1,6 +1,6 @@
 # actions-runner-droplet-bench
 
-The same CI job (npm ci, ESLint, `tsc`, a Vitest suite, a Docker image build and a smoke test of the image) run on GitHub-hosted `ubuntu-latest` and on self-hosted runners on three DigitalOcean droplet sizes, cold and warm, with the cost of each. The write-up is on DevOps Daily: [Self-hosted GitHub Actions runners on a droplet: when they beat paid minutes, measured](https://devops-daily.com/posts/self-hosted-github-actions-runner-droplet-vs-paid-minutes).
+The same CI job (npm ci, ESLint, `tsc`, a Vitest suite, a Docker image build and a smoke test of the image) run on GitHub-hosted `ubuntu-latest` and on self-hosted runners on four DigitalOcean droplet plans, cold and warm, with the cost of each. The write-up is on DevOps Daily: [Self-hosted GitHub Actions runners on a droplet: when they beat paid minutes, measured](https://devops-daily.com/posts/self-hosted-github-actions-runner-droplet-vs-paid-minutes).
 
 ```bash
 # 1. droplets + cloud firewall attached by droplet ID (needs doctl and gh, logged in)
@@ -99,7 +99,7 @@ Raw data: `results/runs.json` (every job and step from the API), `results/lab/` 
 Checked on 2026-12-07:
 
 - GitHub-hosted Linux 2-core x64 (`ubuntu-latest` in a private repository): $0.006 a minute, each job rounded up to a whole minute ([docs](https://docs.github.com/en/billing/reference/actions-runner-pricing)). Self-hosted runners are free and do not use the included compute ([docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
-- DigitalOcean Basic droplets, regular CPU: s-1vcpu-2gb $12/month, s-2vcpu-4gb $24/month, s-4vcpu-8gb $48/month, billed per second since 1 January 2026 with a 60-second minimum ([pricing](https://www.digitalocean.com/pricing/droplets)).
+- DigitalOcean Basic droplets: s-1vcpu-2gb $12/month, s-2vcpu-4gb $24/month, s-4vcpu-8gb $48/month (regular CPU), s-2vcpu-4gb-intel $28/month (Premium Intel), billed per second since 1 January 2026 with a 60-second minimum ([pricing](https://www.digitalocean.com/pricing/droplets)).
 
 ## Security
 
