@@ -8,7 +8,7 @@ on:
       target:
         description: ubuntu-latest, or the label of one droplet runner
         type: choice
-        options: [hosted, ddbench-1c2g, ddbench-2c4g, ddbench-4c8g, ddbench-fresh]
+        options: [hosted, ddbench-1c2g, ddbench-2c4g, ddbench-2c4g-amd, ddbench-4c8g, ddbench-fresh]
       mode:
         description: cold (no caches) or warm (each platform's usual cache)
         type: choice

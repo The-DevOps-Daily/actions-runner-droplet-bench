@@ -9,6 +9,7 @@ const PRICES = {
   droplets: {
     'ddbench-1c2g': { size: 's-1vcpu-2gb', hourly: 0.01786, monthly: 12 },
     'ddbench-2c4g': { size: 's-2vcpu-4gb', hourly: 0.03571, monthly: 24 },
+    'ddbench-2c4g-amd': { size: 's-2vcpu-4gb-amd', hourly: 0.04167, monthly: 28 },
     'ddbench-4c8g': { size: 's-4vcpu-8gb', hourly: 0.07143, monthly: 48 },
     'ddbench-fresh': { size: 's-2vcpu-4gb', hourly: 0.03571, monthly: 24 },
   },
@@ -120,7 +121,23 @@ if (hosted) {
   }
 }
 
-const result = { prices: PRICES, summary, fresh, breakEven, excluded, jobs: rows.length };
+// JIT controller turnaround: from one ephemeral runner exiting to the next one listening.
+const jit = {};
+for (const label of Object.keys(PRICES.droplets)) {
+  const path = `results/lab/jit-${label}.log`;
+  if (!existsSync(path)) continue;
+  const gaps = [];
+  let exitAt = null;
+  for (const line of readFileSync(path, 'utf8').split('\n')) {
+    const ex = /^(\S+Z) exit /.exec(line);
+    if (ex) { exitAt = t(ex[1]); continue; }
+    const li = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)Z: Listening for Jobs/.exec(line);
+    if (li && exitAt != null) { gaps.push(t(`${li[1]}T${li[2]}Z`) - exitAt); exitAt = null; }
+  }
+  if (gaps.length) jit[label] = stats(gaps);
+}
+
+const result = { prices: PRICES, summary, fresh, breakEven, jit, excluded, jobs: rows.length };
 writeFileSync('results/summary.json', JSON.stringify(result, null, 2) + '\n');
 
 const f1 = (x) => (x == null ? '-' : Number(x).toFixed(1).replace(/\.0$/, ''));
@@ -139,6 +156,7 @@ if (Object.keys(breakEven).length) {
   md += '\n| droplet | $/month | break-even runs/month (no allowance) | (Free plan $12 included) | (Team $18 included) | capacity runs/month, warm, one at a time |\n|---|---|---|---|---|---|\n';
   for (const [k, b] of Object.entries(breakEven)) md += `| ${k} | ${b.monthly} | ${b.runs_no_allowance} | ${b.runs_free_plan} | ${b.runs_team_plan} | ${b.capacity_runs_per_month ?? '-'} |\n`;
 }
-md += `\nExcluded: ${excluded.length} (${[...new Set(excluded.map((e) => e.why))].join(', ') || 'none'})\n`;
+for (const [k, g] of Object.entries(jit)) md += `\nJIT turnaround ${k}: median ${f1(g.median)} s (${f1(g.min)}-${f1(g.max)}, n=${g.n})`;
+md += `\n\nExcluded: ${excluded.length} (${[...new Set(excluded.map((e) => e.why))].join(', ') || 'none'})\n`;
 writeFileSync('results/summary.md', md);
 console.log(md);
