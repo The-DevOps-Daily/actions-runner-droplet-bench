@@ -37,6 +37,10 @@ jobs:
           docker system prune -af --volumes > /dev/null
           docker builder prune -af > /dev/null
 
+      - name: machine info
+        run: |
+          echo "nproc=$(nproc) mem=$(free -m | awk '/Mem/{print $2}')MiB cpu=$(lscpu | sed -n 's/^Model name: *//p')"
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7

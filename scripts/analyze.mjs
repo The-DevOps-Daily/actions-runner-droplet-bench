@@ -28,7 +28,7 @@ const stats = (xs) => ({ n: xs.length, median: median(xs), min: Math.min(...xs),
 function stageOf(name) {
   if (name.startsWith('reset caches')) return 'reset';
   if (name === 'Set up job' || name.startsWith('Run actions/checkout') || name.startsWith('Run actions/setup-node')) return 'setup';
-  if (name.startsWith('set up buildx')) return 'setup';
+  if (name.startsWith('set up buildx') || name === 'machine info') return 'setup';
   if (name.startsWith('restore npm cache') || name === 'Run npm ci --no-audit --no-fund') return 'install';
   if (name === 'Run npm run lint' || name === 'Run npm run typecheck') return 'lint+types';
   if (name === 'Run npm test') return 'test';
