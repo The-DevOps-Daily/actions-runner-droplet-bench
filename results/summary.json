@@ -1,0 +1,496 @@
+{
+  "prices": {
+    "hostedPerMinute": 0.006,
+    "includedPerMonth": {
+      "free": 12,
+      "team": 18
+    },
+    "droplets": {
+      "ddbench-1c2g": {
+        "size": "s-1vcpu-2gb",
+        "hourly": 0.01786,
+        "monthly": 12
+      },
+      "ddbench-2c4g": {
+        "size": "s-2vcpu-4gb",
+        "hourly": 0.03571,
+        "monthly": 24
+      },
+      "ddbench-2c4g-intel": {
+        "size": "s-2vcpu-4gb-intel",
+        "hourly": 0.04167,
+        "monthly": 28
+      },
+      "ddbench-4c8g": {
+        "size": "s-4vcpu-8gb",
+        "hourly": 0.07143,
+        "monthly": 48
+      },
+      "ddbench-fresh": {
+        "size": "s-2vcpu-4gb",
+        "hourly": 0.03571,
+        "monthly": 24
+      }
+    }
+  },
+  "summary": {
+    "ddbench-1c2g cold": {
+      "job_s": {
+        "n": 10,
+        "median": 140,
+        "min": 123,
+        "max": 182
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "stages_median_s": {
+        "setup": 13.5,
+        "install": 10,
+        "lint+types": 40,
+        "test": 23,
+        "image": 40.5,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0006945555555555555
+    },
+    "ddbench-2c4g cold": {
+      "job_s": {
+        "n": 10,
+        "median": 99,
+        "min": 96,
+        "max": 103
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 1.5,
+        "min": 1,
+        "max": 2
+      },
+      "stages_median_s": {
+        "setup": 11,
+        "install": 7,
+        "lint+types": 25,
+        "test": 23.5,
+        "image": 28,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0009820249999999999
+    },
+    "ddbench-4c8g cold": {
+      "job_s": {
+        "n": 10,
+        "median": 71.5,
+        "min": 69,
+        "max": 78
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 1.5,
+        "min": 1,
+        "max": 2
+      },
+      "stages_median_s": {
+        "setup": 12,
+        "install": 6,
+        "lint+types": 18,
+        "test": 10,
+        "image": 21.5,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0014186791666666665
+    },
+    "ddbench-fresh cold": {
+      "job_s": {
+        "n": 3,
+        "median": 96,
+        "min": 94,
+        "max": 98
+      },
+      "queue_s": {
+        "n": 3,
+        "median": 193,
+        "min": 189,
+        "max": 208
+      },
+      "stages_median_s": {
+        "setup": 10,
+        "install": 8,
+        "lint+types": 25,
+        "test": 21,
+        "image": 28,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0009522666666666666
+    },
+    "ddbench-4c8g warm": {
+      "job_s": {
+        "n": 10,
+        "median": 49.5,
+        "min": 47,
+        "max": 56
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 1.5,
+        "min": 1,
+        "max": 2
+      },
+      "stages_median_s": {
+        "setup": 5,
+        "install": 4,
+        "lint+types": 18.5,
+        "test": 11,
+        "image": 7,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0009821624999999997
+    },
+    "hosted cold": {
+      "job_s": {
+        "n": 10,
+        "median": 51.5,
+        "min": 39,
+        "max": 58
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 3,
+        "min": 2,
+        "max": 3
+      },
+      "stages_median_s": {
+        "setup": 4,
+        "install": 3.5,
+        "lint+types": 12,
+        "test": 8,
+        "image": 18.5,
+        "teardown": 0.5
+      },
+      "billed_min": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "cost_per_run": 0.005999999999999999
+    },
+    "ddbench-2c4g warm": {
+      "job_s": {
+        "n": 10,
+        "median": 73.5,
+        "min": 70,
+        "max": 147
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 1.5,
+        "min": 1,
+        "max": 2
+      },
+      "stages_median_s": {
+        "setup": 5,
+        "install": 5,
+        "lint+types": 25,
+        "test": 23.5,
+        "image": 9.5,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0007290791666666667
+    },
+    "hosted warm": {
+      "job_s": {
+        "n": 10,
+        "median": 72.5,
+        "min": 65,
+        "max": 82
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 3
+      },
+      "stages_median_s": {
+        "setup": 14,
+        "install": 4.5,
+        "lint+types": 13.5,
+        "test": 8.5,
+        "image": 25,
+        "teardown": 5
+      },
+      "billed_min": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "cost_per_run": 0.011999999999999999
+    },
+    "ddbench-1c2g warm": {
+      "job_s": {
+        "n": 10,
+        "median": 96,
+        "min": 86,
+        "max": 148
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 2,
+        "min": 1,
+        "max": 4
+      },
+      "stages_median_s": {
+        "setup": 5.5,
+        "install": 6,
+        "lint+types": 41.5,
+        "test": 23,
+        "image": 13,
+        "teardown": 1
+      },
+      "busy_cost_per_run": 0.0004762666666666667
+    },
+    "ddbench-2c4g-intel cold": {
+      "job_s": {
+        "n": 10,
+        "median": 151.5,
+        "min": 130,
+        "max": 178
+      },
+      "queue_s": {
+        "n": 10,
+        "median": 2,
+        "min": 1,
+        "max": 6
+      },
+      "stages_median_s": {
+        "setup": 20.5,
+        "install": 13.5,
+        "lint+types": 40.5,
+        "test": 27,
+        "image": 43,
+        "teardown": 1.5
+      },
+      "busy_cost_per_run": 0.0017536125
+    },
+    "ddbench-2c4g-intel warm": {
+      "job_s": {
+        "n": 9,
+        "median": 103,
+        "min": 92,
+        "max": 120
+      },
+      "queue_s": {
+        "n": 9,
+        "median": 1,
+        "min": 1,
+        "max": 6
+      },
+      "stages_median_s": {
+        "setup": 6,
+        "install": 8,
+        "lint+types": 37,
+        "test": 31,
+        "image": 15,
+        "teardown": 2
+      },
+      "busy_cost_per_run": 0.0011922249999999999
+    }
+  },
+  "fresh": [
+    {
+      "tag": "fresh1-1796661806",
+      "run_id": 47869957034,
+      "conclusion": "success",
+      "create_to_active_s": 26.683000087738037,
+      "create_to_job_start_s": 192.85800004005432,
+      "job_wall_s": 96,
+      "droplet_lifetime_s": 301.09800004959106,
+      "droplet_cost": 0.002986724883825249
+    },
+    {
+      "tag": "fresh2-1796662111",
+      "run_id": 47871004601,
+      "conclusion": "success",
+      "create_to_active_s": 25.223000049591064,
+      "create_to_job_start_s": 188.94600009918213,
+      "job_wall_s": 98,
+      "droplet_lifetime_s": 298.893000125885,
+      "droplet_cost": 0.0029648525095820424
+    },
+    {
+      "tag": "fresh3-1796662413",
+      "run_id": 47872020295,
+      "conclusion": "success",
+      "create_to_active_s": 25.662999868392944,
+      "create_to_job_start_s": 207.91899991035461,
+      "job_wall_s": 95,
+      "droplet_lifetime_s": 311.54299998283386,
+      "droplet_cost": 0.0030903334803852765
+    }
+  ],
+  "breakEven": {
+    "basis": "hosted cold",
+    "ddbench-1c2g": {
+      "monthly": 12,
+      "runs_no_allowance": 2000,
+      "runs_free_plan": 4000,
+      "runs_team_plan": 5000,
+      "capacity_runs_per_month": 27000
+    },
+    "ddbench-2c4g": {
+      "monthly": 24,
+      "runs_no_allowance": 4000,
+      "runs_free_plan": 6000,
+      "runs_team_plan": 7000,
+      "capacity_runs_per_month": 35265
+    },
+    "ddbench-2c4g-intel": {
+      "monthly": 28,
+      "runs_no_allowance": 4667,
+      "runs_free_plan": 6667,
+      "runs_team_plan": 7667,
+      "capacity_runs_per_month": 25165
+    },
+    "ddbench-4c8g": {
+      "monthly": 48,
+      "runs_no_allowance": 8000,
+      "runs_free_plan": 10000,
+      "runs_team_plan": 11000,
+      "capacity_runs_per_month": 52363
+    }
+  },
+  "jit": {
+    "ddbench-1c2g": {
+      "n": 21,
+      "median": 7.509999990463257,
+      "min": 6.947999954223633,
+      "max": 10.64299988746643
+    },
+    "ddbench-2c4g": {
+      "n": 27,
+      "median": 8.279000043869019,
+      "min": 7.397000074386597,
+      "max": 10.707000017166138
+    },
+    "ddbench-2c4g-intel": {
+      "n": 20,
+      "median": 9.15149998664856,
+      "min": 8.244999885559082,
+      "max": 10.940000057220459
+    },
+    "ddbench-4c8g": {
+      "n": 21,
+      "median": 7.885999917984009,
+      "min": 7.2209999561309814,
+      "max": 8.930000066757202
+    }
+  },
+  "bursts": {
+    "hosted cold 1796663459": [
+      {
+        "queue_s": 2,
+        "done_s": 48,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 2,
+        "done_s": 48,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 3,
+        "done_s": 45,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 3,
+        "done_s": 76,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 3,
+        "done_s": 58,
+        "conclusion": "success"
+      }
+    ],
+    "ddbench-2c4g warm 1796664023": [
+      {
+        "queue_s": 1,
+        "done_s": 73,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 79,
+        "done_s": 151,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 160,
+        "done_s": 232,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 239,
+        "done_s": 312,
+        "conclusion": "success"
+      },
+      {
+        "queue_s": 323,
+        "done_s": 394,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "run_id": 47868270516,
+      "title": "bench hosted cold test1",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47868282565,
+      "title": "bench ddbench-2c4g cold test1",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47869103045,
+      "title": "bench hosted warm test2",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47869111790,
+      "title": "bench ddbench-1c2g warm test2",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47869121756,
+      "title": "bench ddbench-2c4g warm test2",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47869131046,
+      "title": "bench ddbench-4c8g warm test2",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47869141836,
+      "title": "bench hosted cold test2",
+      "why": "workflow test run"
+    },
+    {
+      "run_id": 47869930458,
+      "title": "bench hosted warm prime-1796661797",
+      "why": "cache priming run"
+    },
+    {
+      "run_id": 47877094061,
+      "title": "bench ddbench-2c4g-intel warm r5-1796663892",
+      "why": "conclusion failure"
+    }
+  ],
+  "jobs": 102
+}

@@ -1,3 +1,9 @@
 ddbench-1c2g s-1vcpu-2gb 627333034 2026-12-07T16:26:45Z
 ddbench-2c4g s-2vcpu-4gb 627333039 2026-12-07T16:26:47Z
 ddbench-4c8g s-4vcpu-8gb 627333044 2026-12-07T16:26:49Z
+ddbench-2c4g-intel s-2vcpu-4gb-intel 627339225 2026-12-07T16:50:36Z
+ddbench-cpu-intel-b s-2vcpu-4gb-intel 627346275 2026-12-07T17:09:02Z
+ddbench-cpu-intel-b deleted 2026-12-07T17:16:47Z
+ddbench-2c4g deleted 2026-12-07T17:29:41Z
+ddbench-4c8g deleted 2026-12-07T17:29:43Z
+lab down 2026-12-07T17:46:08Z

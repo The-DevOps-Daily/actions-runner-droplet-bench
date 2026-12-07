@@ -17,3 +17,264 @@ Exiting runner...
 
 Current runner version: '2.338.2'
 2026-12-07 16:40:53Z: Listening for Jobs
+2026-12-07 16:43:23Z: Running job: ci
+2026-12-07 16:44:35Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:44:35.907Z exit ddbench-4c8g-1796661647 rc=0
+2026-12-07T16:44:39.817Z start ddbench-4c8g-1796661878
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:44:44Z: Listening for Jobs
+2026-12-07 16:44:49Z: Running job: ci
+2026-12-07 16:45:41Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:45:41.579Z exit ddbench-4c8g-1796661878 rc=0
+2026-12-07T16:45:45.636Z start ddbench-4c8g-1796661944
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:45:49Z: Listening for Jobs
+2026-12-07 16:46:00Z: Running job: ci
+2026-12-07 16:47:12Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:47:12.395Z exit ddbench-4c8g-1796661944 rc=0
+2026-12-07T16:47:16.160Z start ddbench-4c8g-1796662034
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:47:20Z: Listening for Jobs
+2026-12-07 16:47:32Z: Running job: ci
+2026-12-07 16:48:21Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:48:22.098Z exit ddbench-4c8g-1796662034 rc=0
+2026-12-07T16:48:26.538Z start ddbench-4c8g-1796662104
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:48:30Z: Listening for Jobs
+2026-12-07 16:48:32Z: Running job: ci
+2026-12-07 16:49:52Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:49:52.389Z exit ddbench-4c8g-1796662104 rc=0
+2026-12-07T16:49:56.502Z start ddbench-4c8g-1796662195
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:50:01Z: Listening for Jobs
+2026-12-07 16:50:05Z: Running job: ci
+2026-12-07 16:51:01Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:51:02.322Z exit ddbench-4c8g-1796662195 rc=0
+2026-12-07T16:51:06.638Z start ddbench-4c8g-1796662265
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:51:11Z: Listening for Jobs
+2026-12-07 16:51:22Z: Running job: ci
+2026-12-07 16:52:40Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:52:41.143Z exit ddbench-4c8g-1796662265 rc=0
+2026-12-07T16:52:45.114Z start ddbench-4c8g-1796662363
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:52:49Z: Listening for Jobs
+2026-12-07 16:52:56Z: Running job: ci
+2026-12-07 16:53:45Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:53:45.725Z exit ddbench-4c8g-1796662363 rc=0
+2026-12-07T16:53:49.775Z start ddbench-4c8g-1796662428
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:53:54Z: Listening for Jobs
+2026-12-07 16:53:55Z: Running job: ci
+2026-12-07 16:55:09Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:55:10.023Z exit ddbench-4c8g-1796662428 rc=0
+2026-12-07T16:55:14.011Z start ddbench-4c8g-1796662512
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:55:18Z: Listening for Jobs
+2026-12-07 16:55:21Z: Running job: ci
+2026-12-07 16:56:11Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:56:11.798Z exit ddbench-4c8g-1796662512 rc=0
+2026-12-07T16:56:15.741Z start ddbench-4c8g-1796662574
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:56:20Z: Listening for Jobs
+2026-12-07 16:56:23Z: Running job: ci
+2026-12-07 16:57:33Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:57:33.714Z exit ddbench-4c8g-1796662574 rc=0
+2026-12-07T16:57:37.732Z start ddbench-4c8g-1796662656
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:57:41Z: Listening for Jobs
+2026-12-07 16:57:56Z: Running job: ci
+2026-12-07 16:58:44Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T16:58:44.629Z exit ddbench-4c8g-1796662656 rc=0
+2026-12-07T16:58:48.719Z start ddbench-4c8g-1796662727
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 16:58:53Z: Listening for Jobs
+2026-12-07 16:58:57Z: Running job: ci
+2026-12-07 17:00:09Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:00:09.578Z exit ddbench-4c8g-1796662727 rc=0
+2026-12-07T17:00:13.802Z start ddbench-4c8g-1796662812
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:00:18Z: Listening for Jobs
+2026-12-07 17:00:27Z: Running job: ci
+2026-12-07 17:01:18Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:01:18.722Z exit ddbench-4c8g-1796662812 rc=0
+2026-12-07T17:01:22.563Z start ddbench-4c8g-1796662881
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:01:26Z: Listening for Jobs
+2026-12-07 17:01:28Z: Running job: ci
+2026-12-07 17:02:40Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:02:40.779Z exit ddbench-4c8g-1796662881 rc=0
+2026-12-07T17:02:44.607Z start ddbench-4c8g-1796662963
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:02:48Z: Listening for Jobs
+2026-12-07 17:02:59Z: Running job: ci
+2026-12-07 17:03:45Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:03:46.160Z exit ddbench-4c8g-1796662963 rc=0
+2026-12-07T17:03:50.385Z start ddbench-4c8g-1796663029
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:03:54Z: Listening for Jobs
+2026-12-07 17:04:01Z: Running job: ci
+2026-12-07 17:05:19Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:05:20.070Z exit ddbench-4c8g-1796663029 rc=0
+2026-12-07T17:05:24.317Z start ddbench-4c8g-1796663123
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:05:29Z: Listening for Jobs
+2026-12-07 17:05:35Z: Running job: ci
+2026-12-07 17:06:25Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:06:26.223Z exit ddbench-4c8g-1796663123 rc=0
+2026-12-07T17:06:30.167Z start ddbench-4c8g-1796663188
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:06:34Z: Listening for Jobs
+2026-12-07 17:06:45Z: Running job: ci
+2026-12-07 17:08:02Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:08:03.114Z exit ddbench-4c8g-1796663188 rc=0
+2026-12-07T17:08:07.283Z start ddbench-4c8g-1796663286
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:08:11Z: Listening for Jobs
+2026-12-07 17:08:19Z: Running job: ci
+2026-12-07 17:09:09Z: Job ci completed with result: Succeeded
+√ Removed .credentials
+√ Removed .runner
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+2026-12-07T17:09:09.252Z exit ddbench-4c8g-1796663286 rc=0
+2026-12-07T17:09:13.152Z start ddbench-4c8g-1796663351
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-07 17:09:17Z: Listening for Jobs
+Timeout, server ddbench-4c8g not responding.

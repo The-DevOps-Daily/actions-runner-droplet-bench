@@ -1,0 +1,3 @@
+cpu="AMD EPYC 7763 64-Core Processor" nproc=2 python_loop_best_of_3_s=1.40 sha_ni=yes
+cpu="AMD EPYC 9V74 80-Core Processor" nproc=2 python_loop_best_of_3_s=0.94 sha_ni=yes
+cpu="AMD EPYC 7763 64-Core Processor" nproc=2 python_loop_best_of_3_s=1.22 sha_ni=yes

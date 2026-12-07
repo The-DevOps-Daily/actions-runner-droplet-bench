@@ -1,0 +1,8 @@
+# scripts/cpu-check.sh on idle droplets, 2026-12-07 (UTC)
+ddbench-cpu-intel-b cpu="DO-Premium-Intel" nproc=2 python_loop_best_of_3_s=3.96 sha_ni=no
+ddbench-cpu-intel-b cpu="DO-Premium-Intel" nproc=2 python_loop_best_of_3_s=3.85 sha_ni=no
+ddbench-4c8g cpu="DO-Regular" nproc=4 python_loop_best_of_3_s=4.09 sha_ni=no
+ddbench-2c4g cpu="DO-Regular" nproc=2 python_loop_best_of_3_s=5.50 sha_ni=no
+ddbench-2c4g cpu="DO-Regular" nproc=2 python_loop_best_of_3_s=5.26 sha_ni=no
+ddbench-1c2g cpu="DO-Regular" nproc=1 python_loop_best_of_3_s=4.63 sha_ni=no
+ddbench-2c4g-intel cpu="DO-Premium-Intel" nproc=2 python_loop_best_of_3_s=5.08 sha_ni=no

@@ -123,9 +123,9 @@ if (hosted) {
     const warm = summary[`${label} warm`];
     breakEven[label] = {
       monthly: d.monthly,
-      runs_no_allowance: Math.ceil(d.monthly / hosted.cost_per_run),
-      runs_free_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.free) / hosted.cost_per_run),
-      runs_team_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.team) / hosted.cost_per_run),
+      runs_no_allowance: Math.ceil(d.monthly / hosted.cost_per_run - 1e-9),
+      runs_free_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.free) / hosted.cost_per_run - 1e-9),
+      runs_team_plan: Math.ceil((d.monthly + PRICES.includedPerMonth.team) / hosted.cost_per_run - 1e-9),
       capacity_runs_per_month: warm ? Math.floor(MONTH_S / warm.job_s.median) : null,
     };
   }

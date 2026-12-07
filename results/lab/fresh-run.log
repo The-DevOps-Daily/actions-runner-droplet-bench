@@ -1,0 +1,6 @@
+https://github.com/The-DevOps-Daily/actions-runner-droplet-bench/actions/runs/47869957034
+{"tag":"fresh1-1796661806","run":47869957034,"size":"s-2vcpu-4gb","droplet":627337394,"t_create":"2026-12-07T16:43:30.142Z","t_active":"2026-12-07T16:43:56.825Z","t_deleted":"2026-12-07T16:48:31.240Z"}
+https://github.com/The-DevOps-Daily/actions-runner-droplet-bench/actions/runs/47871004601
+{"tag":"fresh2-1796662111","run":47871004601,"size":"s-2vcpu-4gb","droplet":627338645,"t_create":"2026-12-07T16:48:35.054Z","t_active":"2026-12-07T16:49:00.277Z","t_deleted":"2026-12-07T16:53:33.947Z"}
+https://github.com/The-DevOps-Daily/actions-runner-droplet-bench/actions/runs/47872020295
+{"tag":"fresh3-1796662413","run":47872020295,"size":"s-2vcpu-4gb","droplet":627340352,"t_create":"2026-12-07T16:53:38.081Z","t_active":"2026-12-07T16:54:03.744Z","t_deleted":"2026-12-07T16:58:49.624Z"}

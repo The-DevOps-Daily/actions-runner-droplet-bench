@@ -6,7 +6,11 @@ set -euo pipefail
 REPO=$1 TARGET=$2 N=$3 MODE=${4:-warm}
 stamp=$(date +%s)
 for i in $(seq 1 "$N"); do
-  gh workflow run bench.yml --repo "$REPO" -f target="$TARGET" -f mode="$MODE" -f tag="burst$i-$stamp" >/dev/null
+  # The dispatch API sometimes returns HTTP 500; retry a few times.
+  for _ in 1 2 3 4 5; do
+    gh workflow run bench.yml --repo "$REPO" -f target="$TARGET" -f mode="$MODE" -f tag="burst$i-$stamp" >/dev/null && break
+    sleep 3
+  done
 done
 sleep 20
 for _ in $(seq 1 240); do
